@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.campustrade.mapper.UserMapper">
+
+    <resultMap id="UserMap" type="com.example.campustrade.entity.User">
+        <id property="id" column="id"/>
+        <result property="username" column="username"/>
+        <result property="password" column="password"/>
+        <result property="studentNo" column="student_no"/>
+        <result property="phone" column="phone"/>
+        <result property="email" column="email"/>
+        <result property="avatar" column="avatar"/>
+        <result property="role" column="role"/>
+        <result property="status" column="status"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, username, password, student_no, phone, email, avatar, role, status, create_time, update_time
+    </sql>
+
+    <insert id="insert" parameterType="com.example.campustrade.entity.User" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO user (username, password, student_no, phone, email, avatar, role, status)
+        VALUES (#{username}, #{password}, #{studentNo}, #{phone}, #{email}, #{avatar}, #{role}, #{status})
+    </insert>
+
+    <select id="selectById" resultMap="UserMap">
+        SELECT <include refid="Base_Column_List"/> FROM user WHERE id = #{id}
+    </select>
+
+    <select id="selectByUsername" resultMap="UserMap">
+        SELECT <include refid="Base_Column_List"/> FROM user WHERE username = #{username}
+    </select>
+
+    <select id="selectByStudentNo" resultMap="UserMap">
+        SELECT <include refid="Base_Column_List"/> FROM user WHERE student_no = #{studentNo}
+    </select>
+
+    <select id="selectByPhone" resultMap="UserMap">
+        SELECT <include refid="Base_Column_List"/> FROM user WHERE phone = #{phone}
+    </select>
+
+    <select id="selectByEmail" resultMap="UserMap">
+        SELECT <include refid="Base_Column_List"/> FROM user WHERE email = #{email}
+    </select>
+
+    <update id="updateProfile" parameterType="com.example.campustrade.entity.User">
+        UPDATE user
+        SET student_no = #{studentNo},
+            phone = #{phone},
+            email = #{email},
+            avatar = #{avatar},
+            update_time = datetime('now', 'localtime')
+        WHERE id = #{id}
+    </update>
+
+    <update id="updatePassword">
+        UPDATE user
+        SET password = #{password},
+            update_time = datetime('now', 'localtime')
+        WHERE id = #{id}
+    </update>
+
+    <update id="updateStatus">
+        UPDATE user
+        SET status = #{status},
+            update_time = datetime('now', 'localtime')
+        WHERE id = #{id}
+    </update>
+
+    <select id="selectList" resultMap="UserMap">
+        SELECT <include refid="Base_Column_List"/> FROM user
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (username LIKE '%' || #{keyword} || '%'
+                OR student_no LIKE '%' || #{keyword} || '%')
+            </if>
+            <if test="status != null and status != ''">
+                AND status = #{status}
+            </if>
+        </where>
+        ORDER BY id ASC
+    </select>
+</mapper>

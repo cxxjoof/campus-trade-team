@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>发布商品 - 校园二手交易平台</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <a href="../../index.html" class="logo">校园二手交易</a>
+            <div class="nav-links" id="navLinks"></div>
+        </nav>
+    </header>
+    <main class="main">
+        <div class="form-container">
+            <h2>发布商品</h2>
+            <form id="publishForm">
+                <div class="form-group">
+                    <label for="name">商品名称</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="category">商品分类</label>
+                    <select id="category" name="categoryId" required></select>
+                </div>
+                <div class="form-group">
+                    <label for="price">售价</label>
+                    <input type="number" id="price" name="price" step="0.01" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="conditionLevel">商品成色</label>
+                    <select id="conditionLevel" name="conditionLevel">
+                        <option value="good">较好</option>
+                        <option value="new">全新</option>
+                        <option value="almost_new">几乎全新</option>
+                        <option value="normal">正常使用</option>
+                        <option value="old">较旧</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="description">商品描述</label>
+                    <textarea id="description" name="description" rows="4"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="imageUrl">商品图片地址</label>
+                    <input type="text" id="imageUrl" name="imageUrl" placeholder="可填写网络图片地址或 /uploads/products/xxx.jpg">
+                </div>
+                <button type="submit" class="btn btn-primary">发布</button>
+            </form>
+        </div>
+    </main>
+    <script src="../../js/api.js"></script>
+    <script src="../../js/publish.js"></script>
+</body>
+</html>

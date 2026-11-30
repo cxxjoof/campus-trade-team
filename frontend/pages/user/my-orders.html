@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的订单 - 校园二手交易平台</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <a href="../../index.html" class="logo">校园二手交易</a>
+            <div class="nav-links" id="navLinks"></div>
+        </nav>
+    </header>
+    <main class="main">
+        <div class="section-header">
+            <h2>我的订单</h2>
+            <p>查看我买到的商品和我卖出的订单</p>
+        </div>
+        <div class="tabs">
+            <button class="tab active" data-type="buyer">我买到的</button>
+            <button class="tab" data-type="seller">我卖出的</button>
+        </div>
+        <div class="order-list" id="orderList"></div>
+    </main>
+    <script src="../../js/api.js"></script>
+    <script src="../../js/my-orders.js"></script>
+</body>
+</html>

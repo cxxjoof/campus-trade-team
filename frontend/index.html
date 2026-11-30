@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>校园二手交易平台</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <a href="index.html" class="logo">校园二手交易</a>
+            <div class="nav-links" id="navLinks"></div>
+        </nav>
+    </header>
+    <main class="main">
+        <section class="hero">
+            <h1>校园二手交易平台</h1>
+            <p>让闲置物品焕发新生，轻松完成买卖、收藏与交流</p>
+        </section>
+        <section class="panel search-panel">
+            <div class="section-header">
+                <h2>商品大厅</h2>
+                <p>按关键词、分类和价格快速筛选商品</p>
+            </div>
+            <form class="filter-form" id="searchForm">
+                <input type="text" id="keyword" placeholder="搜索商品名称或描述">
+                <select id="categoryFilter">
+                    <option value="">全部分类</option>
+                </select>
+                <input type="number" id="minPrice" min="0" step="0.01" placeholder="最低价">
+                <input type="number" id="maxPrice" min="0" step="0.01" placeholder="最高价">
+                <button type="submit" class="btn btn-primary">搜索</button>
+                <button type="button" class="btn btn-secondary" id="resetSearch">重置</button>
+            </form>
+        </section>
+        <section class="products">
+            <div class="section-header">
+                <h2>最新商品</h2>
+                <p id="productSummary">正在加载商品数据...</p>
+            </div>
+            <div class="product-list" id="productList"></div>
+        </section>
+    </main>
+    <footer class="footer">
+        <p>&copy; 2026 校园二手交易平台</p>
+    </footer>
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.campustrade.mapper.OrderMapper">
+
+    <resultMap id="OrderMap" type="com.example.campustrade.entity.OrderInfo">
+        <id property="id" column="id"/>
+        <result property="productId" column="product_id"/>
+        <result property="buyerId" column="buyer_id"/>
+        <result property="sellerId" column="seller_id"/>
+        <result property="totalAmount" column="total_amount"/>
+        <result property="status" column="status"/>
+        <result property="remark" column="remark"/>
+        <result property="createTime" column="create_time"/>
+        <result property="finishTime" column="finish_time"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <resultMap id="OrderVOMap" type="com.example.campustrade.vo.OrderVO">
+        <id property="id" column="id"/>
+        <result property="productId" column="product_id"/>
+        <result property="productName" column="product_name"/>
+        <result property="buyerId" column="buyer_id"/>
+        <result property="buyerName" column="buyer_name"/>
+        <result property="sellerId" column="seller_id"/>
+        <result property="sellerName" column="seller_name"/>
+        <result property="totalAmount" column="total_amount"/>
+        <result property="status" column="status"/>
+        <result property="remark" column="remark"/>
+        <result property="createTime" column="create_time"/>
+        <result property="finishTime" column="finish_time"/>
+    </resultMap>
+
+    <resultMap id="OrderDetailVOMap" type="com.example.campustrade.vo.OrderDetailVO" extends="OrderVOMap"/>
+
+    <sql id="Order_Select_Columns">
+        o.id,
+        o.product_id,
+        p.name AS product_name,
+        o.buyer_id,
+        b.username AS buyer_name,
+        o.seller_id,
+        s.username AS seller_name,
+        o.total_amount,
+        o.status,
+        o.remark,
+        o.create_time,
+        o.finish_time
+    </sql>
+
+    <insert id="insert" parameterType="com.example.campustrade.entity.OrderInfo" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO order_info (product_id, buyer_id, seller_id, total_amount, status, remark)
+        VALUES (#{productId}, #{buyerId}, #{sellerId}, #{totalAmount}, #{status}, #{remark})
+    </insert>
+
+    <select id="selectById" resultMap="OrderMap">
+        SELECT id, product_id, buyer_id, seller_id, total_amount, status, remark, create_time, finish_time, update_time
+        FROM order_info
+        WHERE id = #{id}
+    </select>
+
+    <select id="selectDetailById" resultMap="OrderDetailVOMap">
+        SELECT <include refid="Order_Select_Columns"/>
+        FROM order_info o
+        LEFT JOIN product p ON o.product_id = p.id
+        LEFT JOIN user b ON o.buyer_id = b.id
+        LEFT JOIN user s ON o.seller_id = s.id
+        WHERE o.id = #{id}
+    </select>
+
+    <select id="selectByBuyerId" resultMap="OrderVOMap">
+        SELECT <include refid="Order_Select_Columns"/>
+        FROM order_info o
+        LEFT JOIN product p ON o.product_id = p.id
+        LEFT JOIN user b ON o.buyer_id = b.id
+        LEFT JOIN user s ON o.seller_id = s.id
+        WHERE o.buyer_id = #{buyerId}
+        ORDER BY o.create_time DESC, o.id DESC
+    </select>
+
+    <select id="selectBySellerId" resultMap="OrderVOMap">
+        SELECT <include refid="Order_Select_Columns"/>
+        FROM order_info o
+        LEFT JOIN product p ON o.product_id = p.id
+        LEFT JOIN user b ON o.buyer_id = b.id
+        LEFT JOIN user s ON o.seller_id = s.id
+        WHERE o.seller_id = #{sellerId}
+        ORDER BY o.create_time DESC, o.id DESC
+    </select>
+
+    <select id="selectListForAdmin" resultMap="OrderVOMap">
+        SELECT <include refid="Order_Select_Columns"/>
+        FROM order_info o
+        LEFT JOIN product p ON o.product_id = p.id
+        LEFT JOIN user b ON o.buyer_id = b.id
+        LEFT JOIN user s ON o.seller_id = s.id
+        <where>
+            <if test="status != null and status != ''">
+                AND o.status = #{status}
+            </if>
+        </where>
+        ORDER BY o.create_time DESC, o.id DESC
+    </select>
+
+    <update id="updateStatus">
+        UPDATE order_info
+        SET status = #{status},
+            update_time = datetime('now', 'localtime')
+            <if test="setFinishTime">
+                , finish_time = datetime('now', 'localtime')
+            </if>
+        WHERE id = #{id}
+          AND status = #{currentStatus}
+    </update>
+</mapper>

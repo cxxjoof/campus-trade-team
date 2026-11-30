@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#edf5ff"/>
+      <stop offset="100%" stop-color="#b9d6f5"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <ellipse cx="400" cy="470" rx="180" ry="40" fill="#8ab4d8" opacity="0.35"/>
+  <rect x="295" y="170" width="210" height="170" rx="46" fill="#f9fbff" stroke="#2f5f87" stroke-width="16"/>
+  <rect x="320" y="195" width="160" height="120" rx="28" fill="#dbeaff"/>
+  <path d="M315 265 C245 265 235 155 290 135" fill="none" stroke="#183d5f" stroke-width="30" stroke-linecap="round"/>
+  <path d="M485 265 C555 265 565 155 510 135" fill="none" stroke="#183d5f" stroke-width="30" stroke-linecap="round"/>
+  <circle cx="290" cy="133" r="26" fill="#183d5f"/>
+  <circle cx="510" cy="133" r="26" fill="#183d5f"/>
+  <text x="400" y="415" font-size="40" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" fill="#224b72">蓝牙耳机</text>
+</svg>

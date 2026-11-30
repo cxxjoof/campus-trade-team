@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#eefaf3"/>
+      <stop offset="100%" stop-color="#bfdcc8"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect x="0" y="430" width="800" height="170" fill="#d2e2c4"/>
+  <circle cx="250" cy="370" r="92" fill="none" stroke="#27343f" stroke-width="18"/>
+  <circle cx="550" cy="370" r="92" fill="none" stroke="#27343f" stroke-width="18"/>
+  <path d="M250 370 L350 260 L430 370 Z" fill="none" stroke="#2d6f8f" stroke-width="18" stroke-linejoin="round"/>
+  <path d="M430 370 L485 250 L550 370" fill="none" stroke="#2d6f8f" stroke-width="18" stroke-linejoin="round"/>
+  <path d="M350 260 H455" stroke="#2d6f8f" stroke-width="18" stroke-linecap="round"/>
+  <path d="M470 235 L515 215" stroke="#27343f" stroke-width="14" stroke-linecap="round"/>
+  <path d="M330 250 L298 212" stroke="#27343f" stroke-width="14" stroke-linecap="round"/>
+  <rect x="302" y="195" width="60" height="16" rx="8" fill="#27343f"/>
+  <rect x="470" y="206" width="55" height="16" rx="8" fill="#27343f"/>
+  <text x="400" y="525" font-size="42" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" fill="#315240">山地自行车</text>
+</svg>

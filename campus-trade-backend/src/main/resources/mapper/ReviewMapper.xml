@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.campustrade.mapper.ReviewMapper">
+
+    <resultMap id="ReviewMap" type="com.example.campustrade.entity.Review">
+        <id property="id" column="id"/>
+        <result property="orderId" column="order_id"/>
+        <result property="productId" column="product_id"/>
+        <result property="buyerId" column="buyer_id"/>
+        <result property="sellerId" column="seller_id"/>
+        <result property="rating" column="rating"/>
+        <result property="content" column="content"/>
+        <result property="createTime" column="create_time"/>
+    </resultMap>
+
+    <resultMap id="ReviewVOMap" type="com.example.campustrade.vo.ReviewVO">
+        <id property="id" column="id"/>
+        <result property="orderId" column="order_id"/>
+        <result property="productId" column="product_id"/>
+        <result property="productTitle" column="product_title"/>
+        <result property="buyerId" column="buyer_id"/>
+        <result property="buyerName" column="buyer_name"/>
+        <result property="sellerId" column="seller_id"/>
+        <result property="sellerName" column="seller_name"/>
+        <result property="rating" column="rating"/>
+        <result property="content" column="content"/>
+        <result property="createTime" column="create_time"/>
+    </resultMap>
+
+    <sql id="Review_Select_Columns">
+        r.id,
+        r.order_id,
+        r.product_id,
+        p.name AS product_title,
+        r.buyer_id,
+        b.username AS buyer_name,
+        r.seller_id,
+        s.username AS seller_name,
+        r.rating,
+        r.content,
+        r.create_time
+    </sql>
+
+    <insert id="insert" parameterType="com.example.campustrade.entity.Review" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO review (order_id, product_id, buyer_id, seller_id, rating, content)
+        VALUES (#{orderId}, #{productId}, #{buyerId}, #{sellerId}, #{rating}, #{content})
+    </insert>
+
+    <select id="selectById" resultMap="ReviewMap">
+        SELECT id, order_id, product_id, buyer_id, seller_id, rating, content, create_time
+        FROM review
+        WHERE id = #{id}
+    </select>
+
+    <select id="selectByOrderId" resultMap="ReviewMap">
+        SELECT id, order_id, product_id, buyer_id, seller_id, rating, content, create_time
+        FROM review
+        WHERE order_id = #{orderId}
+    </select>
+
+    <select id="selectByProductId" resultMap="ReviewVOMap">
+        SELECT <include refid="Review_Select_Columns"/>
+        FROM review r
+        LEFT JOIN product p ON r.product_id = p.id
+        LEFT JOIN user b ON r.buyer_id = b.id
+        LEFT JOIN user s ON r.seller_id = s.id
+        WHERE r.product_id = #{productId}
+        ORDER BY r.create_time DESC, r.id DESC
+    </select>
+
+    <select id="selectBySellerId" resultMap="ReviewVOMap">
+        SELECT <include refid="Review_Select_Columns"/>
+        FROM review r
+        LEFT JOIN product p ON r.product_id = p.id
+        LEFT JOIN user b ON r.buyer_id = b.id
+        LEFT JOIN user s ON r.seller_id = s.id
+        WHERE r.seller_id = #{sellerId}
+        ORDER BY r.create_time DESC, r.id DESC
+    </select>
+
+    <select id="selectListForAdmin" resultMap="ReviewVOMap">
+        SELECT <include refid="Review_Select_Columns"/>
+        FROM review r
+        LEFT JOIN product p ON r.product_id = p.id
+        LEFT JOIN user b ON r.buyer_id = b.id
+        LEFT JOIN user s ON r.seller_id = s.id
+        ORDER BY r.create_time DESC, r.id DESC
+    </select>
+
+    <delete id="deleteById">
+        DELETE FROM review
+        WHERE id = #{id}
+    </delete>
+</mapper>

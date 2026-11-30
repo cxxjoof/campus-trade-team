@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#f4fbff"/>
+      <stop offset="100%" stop-color="#d7eef6"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect x="0" y="430" width="800" height="170" fill="#e8c89e"/>
+  <ellipse cx="400" cy="452" rx="190" ry="34" fill="#c89a69" opacity="0.4"/>
+  <circle cx="400" cy="285" r="150" fill="#de7d2f"/>
+  <path d="M250 285 H550" stroke="#4b2c15" stroke-width="14" fill="none"/>
+  <path d="M400 135 V435" stroke="#4b2c15" stroke-width="14" fill="none"/>
+  <path d="M318 159 C372 220 372 350 318 411" stroke="#4b2c15" stroke-width="12" fill="none"/>
+  <path d="M482 159 C428 220 428 350 482 411" stroke="#4b2c15" stroke-width="12" fill="none"/>
+  <text x="400" y="520" font-size="42" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" fill="#7a4a24">篮球</text>
+</svg>

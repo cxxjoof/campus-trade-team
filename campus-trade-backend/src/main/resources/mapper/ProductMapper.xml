@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.campustrade.mapper.ProductMapper">
+
+    <resultMap id="ProductMap" type="com.example.campustrade.entity.Product">
+        <id property="id" column="id"/>
+        <result property="sellerId" column="seller_id"/>
+        <result property="categoryId" column="category_id"/>
+        <result property="name" column="name"/>
+        <result property="description" column="description"/>
+        <result property="price" column="price"/>
+        <result property="imageUrl" column="image_url"/>
+        <result property="conditionLevel" column="condition_level"/>
+        <result property="status" column="status"/>
+        <result property="viewCount" column="view_count"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <resultMap id="ProductVOMap" type="com.example.campustrade.vo.ProductVO">
+        <id property="id" column="id"/>
+        <result property="name" column="name"/>
+        <result property="description" column="description"/>
+        <result property="price" column="price"/>
+        <result property="imageUrl" column="image_url"/>
+        <result property="conditionLevel" column="condition_level"/>
+        <result property="status" column="status"/>
+        <result property="viewCount" column="view_count"/>
+        <result property="createTime" column="create_time"/>
+        <result property="categoryId" column="category_id"/>
+        <result property="categoryName" column="category_name"/>
+        <result property="sellerId" column="seller_id"/>
+        <result property="sellerName" column="seller_name"/>
+    </resultMap>
+
+    <resultMap id="ProductDetailMap" type="com.example.campustrade.vo.ProductDetailVO" extends="ProductVOMap"/>
+
+    <sql id="Product_Select_Columns">
+        p.id, p.name, p.description, p.price, p.image_url, p.condition_level,
+        p.status, p.view_count, p.create_time, p.category_id, p.seller_id,
+        c.name AS category_name, u.username AS seller_name
+    </sql>
+
+    <sql id="Product_Query_Where">
+        <where>
+            <if test="status != null and status != ''">
+                AND p.status = #{status}
+            </if>
+            <if test="categoryId != null">
+                AND p.category_id = #{categoryId}
+            </if>
+            <if test="keyword != null and keyword != ''">
+                AND (p.name LIKE '%' || #{keyword} || '%'
+                OR p.description LIKE '%' || #{keyword} || '%')
+            </if>
+            <if test="minPrice != null">
+                AND p.price &gt;= #{minPrice}
+            </if>
+            <if test="maxPrice != null">
+                AND p.price &lt;= #{maxPrice}
+            </if>
+        </where>
+    </sql>
+
+    <insert id="insert" parameterType="com.example.campustrade.entity.Product" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO product (seller_id, category_id, name, description, price, image_url, condition_level, status, view_count)
+        VALUES (#{sellerId}, #{categoryId}, #{name}, #{description}, #{price}, #{imageUrl}, #{conditionLevel}, #{status}, #{viewCount})
+    </insert>
+
+    <update id="update" parameterType="com.example.campustrade.entity.Product">
+        UPDATE product
+        SET category_id = #{categoryId},
+            name = #{name},
+            description = #{description},
+            price = #{price},
+            image_url = #{imageUrl},
+            condition_level = #{conditionLevel},
+            update_time = datetime('now', 'localtime')
+        WHERE id = #{id}
+    </update>
+
+    <update id="updateStatus">
+        UPDATE product
+        SET status = #{status},
+            update_time = datetime('now', 'localtime')
+        WHERE id = #{id}
+    </update>
+
+    <update id="updateStatusIfCurrent">
+        UPDATE product
+        SET status = #{status},
+            update_time = datetime('now', 'localtime')
+        WHERE id = #{id}
+          AND status = #{currentStatus}
+    </update>
+
+    <update id="incrementViewCount">
+        UPDATE product SET view_count = view_count + 1 WHERE id = #{id}
+    </update>
+
+    <select id="selectById" resultMap="ProductMap">
+        SELECT id, seller_id, category_id, name, description, price, image_url,
+               condition_level, status, view_count, create_time, update_time
+        FROM product WHERE id = #{id}
+    </select>
+
+    <select id="selectDetailById" resultMap="ProductDetailMap">
+        SELECT <include refid="Product_Select_Columns"/>
+        FROM product p
+        LEFT JOIN category c ON p.category_id = c.id
+        LEFT JOIN user u ON p.seller_id = u.id
+        WHERE p.id = #{id}
+    </select>
+
+    <select id="selectList" resultMap="ProductVOMap" parameterType="com.example.campustrade.dto.ProductQueryDTO">
+        SELECT <include refid="Product_Select_Columns"/>
+        FROM product p
+        LEFT JOIN category c ON p.category_id = c.id
+        LEFT JOIN user u ON p.seller_id = u.id
+        <include refid="Product_Query_Where"/>
+        ORDER BY p.create_time DESC
+    </select>
+
+    <select id="selectBySellerId" resultMap="ProductVOMap">
+        SELECT <include refid="Product_Select_Columns"/>
+        FROM product p
+        LEFT JOIN category c ON p.category_id = c.id
+        LEFT JOIN user u ON p.seller_id = u.id
+        WHERE p.seller_id = #{sellerId}
+          AND p.status != 'deleted'
+        ORDER BY p.create_time DESC
+    </select>
+</mapper>

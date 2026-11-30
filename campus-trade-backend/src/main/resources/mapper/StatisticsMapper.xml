@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.campustrade.mapper.StatisticsMapper">
+
+    <select id="selectDashboardStatistics" resultType="com.example.campustrade.vo.DashboardStatisticsVO">
+        SELECT
+            (SELECT COUNT(1) FROM user) AS totalUsers,
+            (SELECT COUNT(1) FROM product WHERE status != 'deleted') AS totalProducts,
+            (SELECT COUNT(1) FROM product WHERE status = 'on_sale') AS onSaleProducts,
+            (SELECT COUNT(1) FROM product WHERE status = 'sold') AS soldProducts,
+            (SELECT COUNT(1) FROM order_info) AS totalOrders,
+            COALESCE((SELECT SUM(total_amount) FROM order_info WHERE status = 'finished'), 0) AS totalAmount,
+            (SELECT COUNT(1) FROM report WHERE status = 'pending') AS pendingReports
+    </select>
+
+    <select id="selectOrderStatistics" resultType="com.example.campustrade.vo.OrderStatisticsVO">
+        SELECT
+            substr(create_time, 1, 10) AS orderDate,
+            COUNT(1) AS orderCount,
+            COALESCE(SUM(CASE WHEN status = 'finished' THEN total_amount ELSE 0 END), 0) AS finishedAmount
+        FROM order_info
+        GROUP BY substr(create_time, 1, 10)
+        ORDER BY orderDate DESC
+        LIMIT 7
+    </select>
+</mapper>

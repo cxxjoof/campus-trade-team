@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#f3f7ff"/>
+      <stop offset="100%" stop-color="#dbe8f6"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect x="150" y="210" width="500" height="210" rx="20" fill="#8ba7c1"/>
+  <rect x="210" y="160" width="380" height="85" rx="16" fill="#6d87a4"/>
+  <g fill="#f8fbff">
+    <rect x="210" y="260" width="74" height="74" rx="8"/>
+    <rect x="318" y="260" width="74" height="74" rx="8"/>
+    <rect x="426" y="260" width="74" height="74" rx="8"/>
+    <rect x="534" y="260" width="74" height="74" rx="8"/>
+  </g>
+  <path d="M400 112 L600 210 H200 Z" fill="#537292"/>
+  <path d="M270 470 H530" stroke="#6d87a4" stroke-width="18" stroke-linecap="round"/>
+  <text x="400" y="520" font-size="38" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" fill="#46617b">校园好物</text>
+</svg>
